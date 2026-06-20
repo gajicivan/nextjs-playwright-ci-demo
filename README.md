@@ -50,9 +50,13 @@ production build (`next start`) in CI.
 
 ## CI
 
-Every push / PR to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
-build the app → run Playwright against the production build → upload the HTML
-report as an artifact.
+- [`ci.yml`](.github/workflows/ci.yml) — every push / PR to `main`: build the app
+  → run the **full** Playwright suite against the production build → upload the
+  HTML report as an artifact.
+- [`smoke.yml`](.github/workflows/smoke.yml) — after a successful **Vercel**
+  deployment (`deployment_status` event), run only the `@smoke` tests against the
+  **live URL**. Set `BASE_URL` and Playwright skips the local server and hits that
+  URL instead. Can also be triggered manually via *Run workflow*.
 
 ## Deploy (Vercel)
 

@@ -5,7 +5,7 @@ test.describe("Login flow", () => {
     await page.goto("/login");
   });
 
-  test("renders the login form", async ({ page }) => {
+  test("renders the login form", { tag: "@smoke" }, async ({ page }) => {
     await expect(
       page.getByRole("heading", { name: "Sign in" }),
     ).toBeVisible();
@@ -35,9 +35,9 @@ test.describe("Login flow", () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
-  test("logs in with valid credentials and reaches the dashboard", async ({
-    page,
-  }) => {
+  test("logs in with valid credentials and reaches the dashboard", {
+    tag: "@smoke",
+  }, async ({ page }) => {
     await page.getByLabel("Username").fill("demo");
     await page.getByLabel("Password").fill("Password123!");
     await page.getByRole("button", { name: /sign in/i }).click();

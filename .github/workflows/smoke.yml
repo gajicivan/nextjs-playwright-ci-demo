@@ -1,0 +1,51 @@
+name: Smoke (live deployment)
+
+# Runs the @smoke Playwright tests against a real URL.
+# - Automatically after Vercel reports a successful deployment.
+# - Manually via the "Run workflow" button (provide a URL).
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "URL to smoke test (e.g. https://your-app.vercel.app)"
+        required: true
+
+jobs:
+  smoke:
+    name: Smoke test live URL
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Only run for successful deployments (or manual dispatch).
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.event.deployment_status.state == 'success'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser (Chromium)
+        run: npx playwright install --with-deps chromium
+
+      - name: Run @smoke tests against the deployment
+        run: npx playwright test --grep "@smoke"
+        env:
+          BASE_URL: ${{ github.event.deployment_status.environment_url || github.event.inputs.base_url }}
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: playwright-report/
+          retention-days: 7
