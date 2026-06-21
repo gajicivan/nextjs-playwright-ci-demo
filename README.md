@@ -25,6 +25,24 @@ A small **mini login + dashboard** app built to practice a full delivery flow:
   button. Guarded by [`src/proxy.ts`](src/proxy.ts) (Next.js 16's middleware/proxy).
 - `/` — redirects to `/dashboard` when logged in, otherwise to `/login`.
 
+## Environment variables
+
+The demo credentials come from env vars (with a demo fallback so the app runs
+even without a `.env.local`). Copy the template and adjust if you like:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable        | Default        |
+| --------------- | -------------- |
+| `DEMO_USERNAME` | `demo`         |
+| `DEMO_PASSWORD` | `Password123!` |
+
+`.env.local` is gitignored (never committed); `.env.example` is the committed
+template. On **Vercel**, set the same vars under *Settings → Environment
+Variables*. For CI they're optional — tests fall back to the defaults above.
+
 ## Run locally
 
 ```bash

@@ -1,12 +1,13 @@
-// Demo-only auth. Credentials are hard-coded on purpose — this is a practice
-// project, NOT a real authentication system. Do not reuse this in production.
+// Demo-only auth for a practice project — NOT a real authentication system.
+//
+// Credentials come from environment variables, with a demo fallback so the app
+// still runs out-of-the-box (e.g. on a fresh clone with no .env.local). In a
+// real app these would be a database lookup + hashed passwords, never plain env.
 
 export const AUTH_COOKIE = "auth_user";
 
-export const DEMO_USER = {
-  username: "demo",
-  password: "Password123!",
-};
+const DEMO_USERNAME = process.env.DEMO_USERNAME ?? "demo";
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "Password123!";
 
 /**
  * Validate credentials against the single demo account.
@@ -16,7 +17,7 @@ export function verifyCredentials(
   username: string,
   password: string,
 ): string | null {
-  if (username === DEMO_USER.username && password === DEMO_USER.password) {
+  if (username === DEMO_USERNAME && password === DEMO_PASSWORD) {
     return username;
   }
   return null;
