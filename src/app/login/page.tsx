@@ -11,6 +11,9 @@ export default function LoginPage() {
   return (
     <main className="card">
       <h1>Sign in</h1>
+      <p className="tagline" data-testid="tagline">
+        Welcome back — please log in to continue.
+      </p>
       <p className="hint">
         Demo credentials: <strong>demo</strong> / <strong>Password123!</strong>
       </p>

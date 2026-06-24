@@ -9,6 +9,9 @@ test.describe("Login flow", () => {
     await expect(
       page.getByRole("heading", { name: "Sign in" }),
     ).toBeVisible();
+    await expect(page.getByTestId("tagline")).toHaveText(
+      "Welcome back — please log in to continue.",
+    );
     await expect(page.getByLabel("Username")).toBeVisible();
     await expect(page.getByLabel("Password")).toBeVisible();
     await expect(

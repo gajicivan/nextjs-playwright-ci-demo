@@ -45,6 +45,12 @@ h1 {
   font-size: 1.6rem;
 }
 
+.tagline {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
 .hint {
   margin: 0 0 1.5rem;
   color: var(--muted);
